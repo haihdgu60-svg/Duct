@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DuctPurist | Clarity through Airflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b1c5ff",
+                        "primary-container": "#0062e6",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "background": "#f7f9fb",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "secondary-fixed": "#d5e3fc",
+                        "primary-fixed": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ffe6de",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "surface": "#f7f9fb",
+                        "secondary": "#515f74",
+                        "on-secondary-container": "#57657a",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#00419e",
+                        "tertiary-container": "#bb4102",
+                        "tertiary": "#933100",
+                        "surface-container": "#eceef0",
+                        "on-primary-container": "#e6ebff",
+                        "surface-tint": "#0057ce",
+                        "surface-variant": "#e0e3e5",
+                        "secondary-container": "#d5e3fc",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#b1c5ff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-tertiary-fixed": "#380d00",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-primary-fixed": "#001946",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "primary": "#004cb5",
+                        "outline": "#727786",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#424654",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c2c6d7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(30px);
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #004cb5 0%, #0062e6 100%);
+        }
+        .ambient-shadow {
+            box-shadow: 0 40px 60px -5px rgba(25, 28, 30, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-[0_40px_60px_-5px_rgba(25,28,30,0.04)]">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 h-24">
+<div class="text-2xl font-black tracking-tighter text-blue-700 dark:text-blue-500">
+                DuctPurist
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-manrope tracking-tighter font-bold uppercase text-[12px] text-blue-700 dark:text-blue-400 border-b-2 border-blue-600 transition-all duration-300" href="#">Services</a>
+<a class="font-manrope tracking-tighter font-bold uppercase text-[12px] text-slate-500 dark:text-slate-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 transition-all duration-300" href="#">Process</a>
+<a class="font-manrope tracking-tighter font-bold uppercase text-[12px] text-slate-500 dark:text-slate-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 transition-all duration-300" href="#">Testimonials</a>
+<a class="font-manrope tracking-tighter font-bold uppercase text-[12px] text-slate-500 dark:text-slate-400 font-medium hover:text-blue-800 dark:hover:text-blue-300 transition-all duration-300" href="#">Emergency</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden lg:block px-6 py-2 rounded-full font-manrope font-bold text-[12px] uppercase bg-surface-container-highest text-on-surface active:scale-[0.98] transition-transform duration-200">Contact Us</button>
+<button class="px-6 py-3 rounded-full font-manrope font-bold text-[12px] uppercase signature-gradient text-on-primary active:scale-[0.98] transition-transform duration-200 shadow-lg">Book Inspection</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-surface py-20 lg:py-32">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 z-10">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold tracking-widest uppercase mb-6">Premium Air Quality Control</span>
+<h1 class="font-headline text-5xl lg:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1] mb-8">
+                        Breathe Cleaner Air with Expert <span class="text-primary">Duct Cleaning</span> Services
+                    </h1>
+<p class="text-body text-lg lg:text-xl text-on-surface-variant max-w-xl mb-10 leading-relaxed">
+                        Improve air quality, reduce dust, and boost HVAC efficiency with our medical-grade filtration and deep-cleaning systems.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="px-8 py-4 rounded-full signature-gradient text-on-primary font-headline font-bold text-lg active:scale-95 transition-transform ambient-shadow">Get Free Quote</button>
+<button class="px-8 py-4 rounded-full bg-surface-container-high text-on-surface font-headline font-bold text-lg active:scale-95 transition-transform">Book Service Today</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-[4/5] rounded-xl overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover" data-alt="professional technician in clean uniform using specialized high-tech vacuum equipment to clean air ducts in a modern bright residential home" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzJLExF2y9Z8OKGE5mXBFdE0vZCyLc0x5TW1txRTBKM9rKZW5u-C4xBQzEv0SkrCQPQHpkJCLmo88hNgVMnW442s8THPtXbmPxThx3Qpn4kRaVmwUXb8EZSRv1c64HTWY-CZac-Bdcb-_KoYz8zYiKcdEkK-ry9NsiWat_3NjC76QggiIi6SEhHBonMwBRV8ljaAjqDn7TLe8vE_3Id9jtBnFhZ9t9pCLW0ZggWJbxxe9lmcxiPvxbUqqNUN8jBl2GLd7E5VJoCnTn"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-xl ambient-shadow max-w-[240px]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-weight="fill">verified</span>
+<span class="font-headline font-bold text-sm">NADCA Certified</span>
+</div>
+<p class="text-xs text-on-surface-variant">Industry leading standards for indoor environmental hygiene.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Background Element -->
+<div class="absolute top-0 right-0 w-1/3 h-full bg-primary-fixed opacity-20 -z-10 rounded-l-[100px] translate-x-1/2"></div>
+</section>
+<!-- Trust Badges -->
+<section class="bg-surface-container-low py-12">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">Licensed &amp; Insured</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">5-Star Rated Service</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">Same-Day Appointments</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">Affordable Pricing</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Services -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-2xl">
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter mb-4">Precision Cleaning for <span class="text-primary">Every Vent.</span></h2>
+<p class="text-on-surface-variant">We utilize advanced agitation and extraction technology to ensure every cubic inch of your ventilation system is free from contaminants.</p>
+</div>
+<button class="text-primary font-headline font-bold border-b-2 border-primary-fixed-dim hover:border-primary transition-colors pb-1">View All Services</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">air</span>
+<h3 class="font-headline text-xl font-bold mb-3">Air Duct Cleaning</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Removal of dust, pollen, and debris from your entire HVAC system for pure indoor air.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">dry</span>
+<h3 class="font-headline text-xl font-bold mb-3">Dryer Vent Cleaning</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Prevent fire hazards and improve drying efficiency by removing lint buildup from vent lines.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">search</span>
+<h3 class="font-headline text-xl font-bold mb-3">HVAC Inspection</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Comprehensive camera-assisted inspections to identify blockages, leaks, and microbial growth.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300 border-t-4 border-tertiary">
+<span class="material-symbols-outlined text-4xl text-tertiary mb-6">sanitizer</span>
+<h3 class="font-headline text-xl font-bold mb-3">Mold &amp; Dust Removal</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Specialized antimicrobial treatments designed to eliminate persistent allergens and spores.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">apartment</span>
+<h3 class="font-headline text-xl font-bold mb-3">Commercial</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Large-scale industrial solutions for offices, hospitals, and manufacturing facilities.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow hover:-translate-y-2 transition-transform duration-300">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">home</span>
+<h3 class="font-headline text-xl font-bold mb-3">Residential</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Personalized care for family homes, ensuring a safe and clean breathing environment.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="py-24 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="grid grid-cols-2 gap-6 relative">
+<div class="space-y-6 pt-12">
+<div class="aspect-square rounded-xl overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover" data-alt="close up of high-efficiency HEPA filtration system being installed by a professional in a clean utility room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT4AlvToXg5hxohi-zu3D-gtlpjJLfaivkSfcuDTEpqJgw_uhiuUo6LKrvMzxArWcAAMye0pRxqUJ2Nf4FS2ulsLUXyzsoOaGJcTb-X5dbbnXD7e1zyHqDwHkcuRHjwd7f7ahXdRnKo6B3nP72q2NqlalDSHUk4XaFVU7XloVaMesSO4oONsuIDOnoYfJ0qZ0oKjVTFeQqxtlFxzSSdsZeO8kkR1h0uus2xee0un-sOJrlw8Yhcg3fSZCzjPRsqUhwhHetJM4ibG8T"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover" data-alt="clean macro shot of air vents being brushed with blue illumination for a high-tech medical feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNgPsoFg6-TExyh-N5PbivCBDkLpD5EiXTaupdBJEG_NSJtT2E7CJUggWbmkoSn9MPOLyXeXz1UcZFACHZBJoTNuTJiCdvEj5_MaV3uzppgxTHW4DVY4xmJvMWr19jgr4AkYDvDxaMa2CRNsAYjoJI0wklbAw6ulkY7uH4x5nNt_ovJli_eZu59qepMs5olBRG4JIsQY66-XS36q8Ej_DGb7ihS1jaKuFRcE3Zr7JO_Qlk8uwbtEyrTt611_RA1Cvgp_P4_1sYS9E2"/>
+</div>
+</div>
+<div class="space-y-6">
+<div class="aspect-square rounded-xl overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover" data-alt="modern home interior with focus on a clean white ceiling air vent with soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7arCi69bF6EtY1dRcdXNehuUW_JLh2yqLKGT2-gqIKJjlDObXHtGC3YBwssWdxG_ppfICRrMgPvwaISlzu72DxA5x7U1-O074G4E8MAFbA44hepR7TO1lWon21q7ZcCzrda6Xn0yGE3wlZpgU1LGoy6qRFZrNsZLjW2dtsduBTazsx8PhBFV347vzHJYt710IsBkWMqFqVgarI9mu3Afwq8E0XjLXJnRe2myJdcZDeGTjRV1s006reH71JS1KBRWkri48SBE_OvNd"/>
+</div>
+<div class="aspect-square rounded-xl overflow-hidden ambient-shadow">
+<img class="w-full h-full object-cover" data-alt="technician holding a tablet showing digital diagnostics of an HVAC system air quality reading" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2UuejXj4Q5KWXpr_QdFBRKGye8ao6q-P0kcKknSOrLdpCEzrWLLCuCEx8v-u0tQ8kLwyrozCVAwdy4RbKY1L8JE222OYLTarXUkLcMEVRVx1gAA2PC-O6rfS3dTTwmdMyUeEVu3Sb3PEValYz8hjfp7J13cocNGfIGZRfMiohEY1fb2h7vSseryV0Is6HCN8w4elf2D9rvbplNs8cPRdKNbm329OxSHsueOYNkfc9Da6r3BOQkqAw18HWZQa7q3FjRwXuSJgstsVe"/>
+</div>
+</div>
+<div class="absolute -z-10 w-full h-full bg-primary-fixed-dim/30 rounded-full blur-3xl scale-125"></div>
+</div>
+<div>
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter mb-10 leading-tight">The Pure Advantage: Why Our Clients Trust Us</h2>
+<ul class="space-y-8">
+<li class="flex gap-6">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Certified Technicians</h4>
+<p class="text-on-surface-variant text-sm">Every team member undergoes rigorous background checks and NADCA certification training.</p>
+</div>
+</li>
+<li class="flex gap-6">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Advanced Equipment</h4>
+<p class="text-on-surface-variant text-sm">We use negative air pressure machines and HEPA-filtered vacuums to trap 99.9% of particles.</p>
+</div>
+</li>
+<li class="flex gap-6">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">visibility</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Transparent Pricing</h4>
+<p class="text-on-surface-variant text-sm">No hidden fees or "per vent" surprises. We provide flat-rate, honest quotes before we start.</p>
+</div>
+</li>
+<li class="flex gap-6">
+<div class="flex-shrink-0 w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Satisfaction Guarantee</h4>
+<p class="text-on-surface-variant text-sm">We provide before-and-after photos. If you're not satisfied, we'll make it right—guaranteed.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-8 text-center">
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter mb-16">Three Steps to <span class="text-primary">Pure Air</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+<!-- Connector line for desktop -->
+<div class="hidden md:block absolute top-1/4 left-1/4 right-1/4 h-0.5 bg-surface-variant -z-10"></div>
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary ambient-shadow mb-8 border-4 border-surface">
+<span class="material-symbols-outlined text-4xl">event_available</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-4">Book Appointment</h3>
+<p class="text-on-surface-variant text-sm max-w-[240px]">Schedule online or by phone. Pick a time that fits your busy lifestyle perfectly.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary ambient-shadow mb-8 border-4 border-surface">
+<span class="material-symbols-outlined text-4xl">travel_explore</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-4">Inspection &amp; Cleaning</h3>
+<p class="text-on-surface-variant text-sm max-w-[240px]">Our techs perform a deep inspection followed by a thorough, medical-grade cleaning.</p>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary ambient-shadow mb-8 border-4 border-surface">
+<span class="material-symbols-outlined text-4xl">mood</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-4">Enjoy Cleaner Air</h3>
+<p class="text-on-surface-variant text-sm max-w-[240px]">Breathe easy knowing your home is free from allergens, dust, and microbial growth.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter mb-4">Real Results from Real Customers</h2>
+<div class="flex justify-center gap-1 text-tertiary">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow">
+<div class="text-tertiary flex gap-0.5 mb-4">
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"Incredible service! The technicians were professional and showed me before/after photos that shocked me. Our allergies have improved significantly since the cleaning."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">SH</div>
+<span class="font-headline font-bold">Sarah Henderson</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow">
+<div class="text-tertiary flex gap-0.5 mb-4">
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"DuctPurist was fast, clean, and transparent about pricing. No high-pressure sales, just honest work. I'll definitely be using them for my yearly dryer vent maintenance."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">MR</div>
+<span class="font-headline font-bold">Mark Rodriguez</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl ambient-shadow">
+<div class="text-tertiary flex gap-0.5 mb-4">
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+<span class="material-symbols-outlined text-sm" data-weight="fill">star</span>
+</div>
+<p class="text-on-surface-variant italic mb-6">"The difference in airflow is night and day. My AC doesn't have to work nearly as hard anymore. Highly recommend for anyone looking to save on energy bills."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary">JL</div>
+<span class="font-headline font-bold">Jessica Lee</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Banner -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-8">
+<div class="relative overflow-hidden signature-gradient rounded-xl p-12 lg:p-20 text-center">
+<h2 class="font-headline text-4xl lg:text-5xl font-extrabold tracking-tighter text-on-primary mb-6">Ready for Cleaner, Healthier Air?</h2>
+<p class="text-on-primary-container text-lg mb-10 max-w-2xl mx-auto opacity-90">Join thousands of homeowners who trust DuctPurist for their indoor air quality needs. Your first inspection is on us.</p>
+<button class="px-10 py-5 rounded-full bg-surface-container-lowest text-primary font-headline font-bold text-xl hover:scale-105 active:scale-95 transition-all ambient-shadow">Schedule Your Cleaning Now</button>
+<!-- Abstract Background Graphic -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -top-20 -left-20 w-80 h-80 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto px-8">
+<div class="col-span-1 md:col-span-1">
+<span class="text-xl font-manrope font-black text-blue-700 dark:text-blue-500 mb-4 block">DuctPurist</span>
+<p class="font-inter text-sm leading-7 text-slate-600 dark:text-slate-400">
+                    Clarity through Airflow. Specialized environmental cleaning solutions for modern interiors.
+                </p>
+<div class="mt-6 flex gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 cursor-pointer hover:bg-blue-600 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 cursor-pointer hover:bg-blue-600 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">call</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="font-manrope font-bold text-sm uppercase tracking-widest text-slate-900 dark:text-white mb-6">Services</h4>
+<ul class="space-y-4">
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Residential Duct Cleaning</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Dryer Vent Safety</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Industrial HVAC Systems</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Air Quality Testing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-manrope font-bold text-sm uppercase tracking-widest text-slate-900 dark:text-white mb-6">Company</h4>
+<ul class="space-y-4">
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Privacy Policy</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Terms of Service</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Maintenance Plans</a></li>
+<li><a class="font-inter text-sm text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:translate-x-1 transition-transform duration-300 block" href="#">Service Areas</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-manrope font-bold text-sm uppercase tracking-widest text-slate-900 dark:text-white mb-6">Stay Connected</h4>
+<p class="font-inter text-sm text-slate-500 dark:text-slate-400 mb-4">Sign up for air quality tips and maintenance reminders.</p>
+<div class="flex gap-2">
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-full px-4 text-sm focus:ring-2 focus:ring-blue-600" placeholder="Your email" type="email"/>
+<button class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 hover:bg-blue-700 transition-colors">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-slate-100 dark:border-slate-800">
+<p class="font-inter text-sm text-slate-500 dark:text-slate-400 text-center">
+                © 2024 DuctPurist. Clarity through Airflow. Licensed &amp; Insured.
+            </p>
+</div>
+</footer>
+</body></html>
